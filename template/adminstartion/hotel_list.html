@@ -1,0 +1,82 @@
+{% extends 'adminstartion/base.html' %}
+
+{% block title %}🏨 Hotels - EliteEstates{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-5 fade-in">
+    <div>
+        <h1 class="luxury-heading display-4 text-white mb-2">
+            <i class="fas fa-hotel text-gold me-3"></i>
+            Luxury Hotels
+        </h1>
+        <p class="text-white-50 lead">Experience world-class hospitality</p>
+    </div>
+    {% if user.is_superuser %}
+    <a href="{% url 'hotel_create' %}" class="btn luxury-btn">
+        <i class="fas fa-plus me-2"></i>Add New Hotel
+    </a>
+    {% endif %}
+</div>
+
+<div class="row">
+    {% for hotel in hotels %}
+    <div class="col-xl-4 col-lg-6 mb-4 fade-in">
+        <div class="luxury-glass hover-card h-100">
+            {% if hotel.image %}
+            <img src="{{ hotel.image.url }}" class="card-img-top" alt="{{ hotel.name }}" 
+                 style="height: 250px; object-fit: cover; border-radius: 24px 24px 0 0;">
+            {% else %}
+            <div class="bg-dark d-flex align-items-center justify-content-center" 
+                 style="height: 250px; border-radius: 24px 24px 0 0;">
+                <i class="fas fa-hotel fa-4x text-gold opacity-50"></i>
+            </div>
+            {% endif %}
+            
+            <div class="p-4">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <h5 class="text-white fw-bold">{{ hotel.name }}</h5>
+                    <div class="text-warning">
+                        <i class="fas fa-star"></i>
+                        <span class="text-white">{{ hotel.rating }}</span>
+                    </div>
+                </div>
+                
+                <p class="text-white-50 mb-3">
+                    <i class="fas fa-map-marker-alt text-gold me-2"></i>
+                    {{ hotel.location }}
+                </p>
+                
+                <p class="text-white-50 mb-3">{{ hotel.description|truncatewords:20 }}</p>
+                
+                <div class="row text-center mb-3">
+                    <div class="col-6">
+                        <small class="text-white-50 d-block">Total Rooms</small>
+                        <span class="text-gold fw-bold">{{ hotel.total_rooms }}</span>
+                    </div>
+                    <div class="col-6">
+                        <small class="text-white-50 d-block">Rating</small>
+                        <span class="text-gold fw-bold">{{ hotel.rating }}/5</span>
+                    </div>
+                </div>
+                
+                <div class="d-flex gap-2">
+                    <a href="{% url 'hotel_detail' hotel.pk %}" class="btn btn-outline-light flex-fill">
+                        <i class="fas fa-eye me-1"></i>View Details
+                    </a>
+                    {% if user.is_superuser %}
+                    <div class="btn-group">
+                        <a href="{% url 'hotel_update' hotel.pk %}" class="btn btn-outline-warning">
+                            <i class="fas fa-edit"></i>
+                        </a>
+                        <a href="{% url 'hotel_delete' hotel.pk %}" class="btn btn-outline-danger">
+                            <i class="fas fa-trash"></i>
+                        </a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

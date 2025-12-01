@@ -1,0 +1,55 @@
+{% extends 'adminstartion/base.html' %}
+
+{% block title %}Reviews - {{ hotel.name }} - 🏰 EliteEstates{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-5">
+        <div>
+            <h1 class="luxury-heading text-white text-glow">Guest Reviews</h1>
+            <p class="text-white-50">{{ hotel.name }}</p>
+        </div>
+        <a href="{% url 'hotel_review' hotel.pk %}" class="luxury-btn">
+            <i class="fas fa-pen me-2"></i>Write Review
+        </a>
+    </div>
+    
+    <div class="row">
+        <div class="col-lg-4 mb-4">
+            <div class="luxury-glass p-4 text-center">
+                <h2 class="text-gold mb-2">{{ hotel.average_rating }}</h2>
+                <div class="text-gold mb-3">
+                    {% for i in "12345" %}
+                    <i class="fas fa-star{% if forloop.counter > hotel.average_rating %}-o{% endif %}"></i>
+                    {% endfor %}
+                </div>
+                <p class="text-white-50">{{ hotel.reviews.count }} reviews</p>
+            </div>
+        </div>
+        
+        <div class="col-lg-8">
+            {% for review in reviews %}
+            <div class="luxury-glass p-4 mb-4">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div>
+                        <h5 class="text-white mb-1">{{ review.user.get_full_name }}</h5>
+                        <p class="text-white-50 mb-0">{{ review.created_at|date:"F d, Y" }}</p>
+                    </div>
+                    <div class="text-gold">
+                        {% for i in "12345" %}
+                        <i class="fas fa-star{% if forloop.counter > review.rating %}-o{% endif %}"></i>
+                        {% endfor %}
+                    </div>
+                </div>
+                
+                {% if review.title %}
+                <h6 class="text-gold mb-2">{{ review.title }}</h6>
+                {% endif %}
+                
+                <p class="text-white">{{ review.comment }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,199 @@
+{% extends 'adminstartion/base.html' %}
+
+{% block title %}🏰 Luxury Real Estate - Elite Living{% endblock %}
+
+{% block content %}
+<section class="min-vh-100 d-flex align-items-center">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <div class="luxury-glass p-5 text-white floating fade-in">
+                    <h1 class="luxury-heading display-2 mb-4 text-glow">
+                        Discover 
+                        <span class="text-gold">Luxury</span><br>
+                        Living
+                    </h1>
+                    <p class="lead mb-4 opacity-75 fs-5">
+                        Experience premium real estate and luxury hotels in exclusive locations. 
+                        Your dream property awaits in our curated collection.
+                    </p>
+                    <div class="d-flex gap-3 flex-wrap">
+                        <a href="{% url 'register' %}" class="btn luxury-btn">
+                            <i class="fas fa-crown me-2"></i>
+                            Join Elite
+                        </a>
+                        <a href="{% url 'project_list' %}" class="btn btn-outline-light btn-lg px-4">
+                            <i class="fas fa-building me-2"></i>
+                            View Properties
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-6">
+                <div class="position-relative fade-in">
+                    <div class="luxury-glass p-4 hover-card floating" style="animation-delay: 2s;">
+                        <img src="https://images.unsplash.com/photo-1613977257363-707ba9348227?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" 
+                             alt="Luxury Villa" class="img-fluid rounded-3">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center mb-5">
+            <div class="col-lg-8 text-center fade-in">
+                <h2 class="luxury-heading display-4 text-white mb-3">
+                    Why Choose <span class="text-gold">Us</span>?
+                </h2>
+                <p class="lead text-white opacity-75">
+                    We provide exceptional service and exclusive access to premium properties worldwide
+                </p>
+            </div>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-4 fade-in">
+                <div class="luxury-glass p-4 text-center text-white h-100 hover-card">
+                    <div class="luxury-glass rounded-3 d-inline-flex align-items-center justify-content-center mb-4" 
+                         style="width: 90px; height: 90px;">
+                        <i class="fas fa-home fa-2x text-gold"></i>
+                    </div>
+                    <h4 class="fw-bold mb-3 text-gold">Premium Properties</h4>
+                    <p class="opacity-75 mb-0">
+                        Luxury apartments and villas in prime locations with world-class amenities 
+                        and breathtaking views.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="col-md-4 fade-in">
+                <div class="luxury-glass p-4 text-center text-white h-100 hover-card">
+                    <div class="luxury-glass rounded-3 d-inline-flex align-items-center justify-content-center mb-4" 
+                         style="width: 90px; height: 90px;">
+                        <i class="fas fa-hotel fa-2x text-gold"></i>
+                    </div>
+                    <h4 class="fw-bold mb-3 text-gold">Luxury Hotels</h4>
+                    <p class="opacity-75 mb-0">
+                        5-star hotels with world-class amenities, premium services, 
+                        and unforgettable experiences.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="col-md-4 fade-in">
+                <div class="luxury-glass p-4 text-center text-white h-100 hover-card">
+                    <div class="luxury-glass rounded-3 d-inline-flex align-items-center justify-content-center mb-4" 
+                         style="width: 90px; height: 90px;">
+                        <i class="fas fa-shield-alt fa-2x text-gold"></i>
+                    </div>
+                    <h4 class="fw-bold mb-3 text-gold">Secure Transactions</h4>
+                    <p class="opacity-75 mb-0">
+                        Safe and transparent property dealings with legal protection 
+                        and financial security.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-6 mb-5 fade-in">
+                <div class="luxury-glass p-4 h-100">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h3 class="luxury-heading text-white mb-0">
+                            <i class="fas fa-building text-gold me-2"></i>
+                            Recent Projects
+                        </h3>
+                        <a href="{% url 'project_list' %}" class="btn btn-outline-light btn-sm">
+                            View All <i class="fas fa-arrow-right ms-1"></i>
+                        </a>
+                    </div>
+                    
+                    {% for project in projects %}
+                    <div class="luxury-glass p-3 mb-3 hover-card">
+                        <div class="row g-0 align-items-center">
+                            <div class="col-4">
+                                <div class="bg-dark rounded-2 d-flex align-items-center justify-content-center" 
+                                     style="height: 80px; width: 100%;">
+                                    <i class="fas fa-building fa-2x text-gold opacity-50"></i>
+                                </div>
+                            </div>
+                            <div class="col-8">
+                                <div class="ps-3">
+                                    <h6 class="text-white fw-bold mb-1">{{ project.name }}</h6>
+                                    <p class="text-gold small mb-1">
+                                        <i class="fas fa-map-marker-alt me-1"></i>
+                                        {{ project.location }}
+                                    </p>
+                                    <p class="text-white-50 small mb-0">
+                                        <i class="fas fa-hard-hat me-1"></i>
+                                        {{ project.developer }}
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% empty %}
+                    <div class="text-center py-4">
+                        <i class="fas fa-building fa-3x text-gold opacity-50 mb-3"></i>
+                        <p class="text-white-50">No projects available yet</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            
+            <div class="col-lg-6 mb-5 fade-in">
+                <div class="luxury-glass p-4 h-100">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h3 class="luxury-heading text-white mb-0">
+                            <i class="fas fa-hotel text-gold me-2"></i>
+                            Recent Hotels
+                        </h3>
+                        <a href="{% url 'hotel_list' %}" class="btn btn-outline-light btn-sm">
+                            View All <i class="fas fa-arrow-right ms-1"></i>
+                        </a>
+                    </div>
+                    
+                    {% for hotel in hotels %}
+                    <div class="luxury-glass p-3 mb-3 hover-card">
+                        <div class="row g-0 align-items-center">
+                            <div class="col-4">
+                                <div class="bg-dark rounded-2 d-flex align-items-center justify-content-center" 
+                                     style="height: 80px; width: 100%;">
+                                    <i class="fas fa-hotel fa-2x text-gold opacity-50"></i>
+                                </div>
+                            </div>
+                            <div class="col-8">
+                                <div class="ps-3">
+                                    <h6 class="text-white fw-bold mb-1">{{ hotel.name }}</h6>
+                                    <p class="text-gold small mb-1">
+                                        <i class="fas fa-map-marker-alt me-1"></i>
+                                        {{ hotel.location }}
+                                    </p>
+                                    <p class="text-white-50 small mb-0">
+                                        <i class="fas fa-star text-warning me-1"></i>
+                                        {{ hotel.rating }} Rating • {{ hotel.total_rooms }} Rooms
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% empty %}
+                    <div class="text-center py-4">
+                        <i class="fas fa-hotel fa-3x text-gold opacity-50 mb-3"></i>
+                        <p class="text-white-50">No hotels available yet</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

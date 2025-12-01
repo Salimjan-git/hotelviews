@@ -1,0 +1,54 @@
+{% extends 'adminstartion/base.html' %}
+
+{% block title %}Contracts - 🏰 EliteEstates{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h1 class="luxury-heading text-white text-glow mb-5">Contract Overview</h1>
+    
+    <div class="luxury-glass p-4">
+        <div class="table-responsive">
+            <table class="table table-dark table-hover">
+                <thead>
+                    <tr>
+                        <th class="text-gold">Contract ID</th>
+                        <th class="text-gold">Type</th>
+                        <th class="text-gold">Client</th>
+                        <th class="text-gold">Property</th>
+                        <th class="text-gold">Total Amount</th>
+                        <th class="text-gold">Status</th>
+                        <th class="text-gold">Start Date</th>
+                        <th class="text-gold">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for contract in contracts %}
+                    <tr>
+                        <td class="text-white">#{{ contract.id }}</td>
+                        <td class="text-white">{{ contract.contract_type|title }}</td>
+                        <td class="text-white">{{ contract.client.get_full_name }}</td>
+                        <td class="text-white">
+                            {% if contract.apartment %}
+                            {{ contract.apartment.project.name }}
+                            {% else %}
+                            {{ contract.hotel.name }}
+                            {% endif %}
+                        </td>
+                        <td class="text-white">${{ contract.total_amount }}</td>
+                        <td>
+                            <span class="badge {% if contract.status == 'active' %}bg-success{% elif contract.status == 'pending' %}bg-warning{% else %}bg-secondary{% endif %}">
+                                {{ contract.status|title }}
+                            </span>
+                        </td>
+                        <td class="text-white">{{ contract.start_date }}</td>
+                        <td>
+                            <a href="{% url 'sale_contract_detail' contract.pk %}" class="btn btn-sm btn-outline-gold">View</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

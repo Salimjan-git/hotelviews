@@ -1,0 +1,102 @@
+{% extends 'adminstartion/base.html' %}
+
+{% block title %}🏢 Projects - EliteEstates{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-5 fade-in">
+    <div>
+        <h1 class="luxury-heading display-4 text-white mb-2">
+            <i class="fas fa-building text-gold me-3"></i>
+            Luxury Projects
+        </h1>
+        <p class="text-white-50 lead">Discover our exclusive real estate developments</p>
+    </div>
+    {% if user.is_superuser %}
+    <a href="{% url 'project_create' %}" class="btn luxury-btn">
+        <i class="fas fa-plus me-2"></i>Add New Project
+    </a>
+    {% endif %}
+</div>
+
+<div class="row">
+    {% for project in projects %}
+    <div class="col-xl-4 col-lg-6 mb-4 fade-in">
+        <div class="luxury-glass hover-card h-100">
+            <!-- Default project image -->
+            <div class="bg-dark d-flex align-items-center justify-content-center" 
+                 style="height: 250px; border-radius: 24px 24px 0 0;">
+                <i class="fas fa-building fa-4x text-gold opacity-50"></i>
+            </div>
+            
+            <div class="p-4">
+                <h5 class="text-white fw-bold mb-3">{{ project.name }}</h5>
+                <p class="text-white-50 mb-3">
+                    <i class="fas fa-map-marker-alt text-gold me-2"></i>
+                    {{ project.location }}
+                </p>
+                
+                <div class="row text-center mb-3">
+                    <div class="col-4">
+                        <small class="text-white-50 d-block">Developer</small>
+                        <span class="text-gold fw-bold">{{ project.developer }}</span>
+                    </div>
+                    <div class="col-4">
+                        <small class="text-white-50 d-block">Floors</small>
+                        <span class="text-gold fw-bold">{{ project.total_floors }}</span>
+                    </div>
+                    <div class="col-4">
+                        <small class="text-white-50 d-block">Stage</small>
+                        <span class="text-gold fw-bold">{{ project.construction_stage }}</span>
+                    </div>
+                </div>
+                
+                <div class="d-flex gap-2">
+                    <a href="{% url 'project_detail' project.pk %}" class="btn btn-outline-light flex-fill">
+                        <i class="fas fa-eye me-1"></i>View Details
+                    </a>
+                    {% if user.is_superuser %}
+                    <div class="btn-group">
+                        <a href="{% url 'project_update' project.pk %}" class="btn btn-outline-warning">
+                            <i class="fas fa-edit"></i>
+                        </a>
+                        <a href="{% url 'project_delete' project.pk %}" class="btn btn-outline-danger">
+                            <i class="fas fa-trash"></i>
+                        </a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<!-- Pagination -->
+{% if is_paginated %}
+<nav aria-label="Page navigation" class="mt-5">
+    <ul class="pagination justify-content-center">
+        {% if page_obj.has_previous %}
+        <li class="page-item">
+            <a class="page-link luxury-glass text-white border-0" href="?page={{ page_obj.previous_page_number }}">
+                <i class="fas fa-chevron-left me-2"></i>Previous
+            </a>
+        </li>
+        {% endif %}
+        
+        {% for num in page_obj.paginator.page_range %}
+        <li class="page-item {% if page_obj.number == num %}active{% endif %}">
+            <a class="page-link luxury-glass text-white border-0" href="?page={{ num }}">{{ num }}</a>
+        </li>
+        {% endfor %}
+        
+        {% if page_obj.has_next %}
+        <li class="page-item">
+            <a class="page-link luxury-glass text-white border-0" href="?page={{ page_obj.next_page_number }}">
+                Next<i class="fas fa-chevron-right ms-2"></i>
+            </a>
+        </li>
+        {% endif %}
+    </ul>
+</nav>
+{% endif %}
+{% endblock %}

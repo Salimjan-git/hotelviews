@@ -1,0 +1,214 @@
+{% extends 'adminstartion/base.html' %}
+
+{% block title %}Профили Администратор - {{ user.username }}{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <!-- Сарлавҳа -->
+    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+        <h1 class="h3 mb-0 text-gray-800">Профили Ман</h1>
+            <i class="fas fa-edit fa-sm text-white-50"></i> Таҳрир кардан
+        </a>
+    </div>
+
+    <div class="row">
+        <!-- Таърофи корбар -->
+        <div class="col-xl-4 col-lg-5">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+                    <h6 class="m-0 font-weight-bold text-primary">Таърофи Корбар</h6>
+                </div>
+                <div class="card-body text-center">
+                    <!-- Акси профил -->
+                    <div class="mb-4">
+                        {% if user.userprofile.profile_picture %}
+                            <img class="img-profile rounded-circle" src="{{ user.userprofile.profile_picture.url }}" 
+                                 alt="Profile Picture" style="width: 150px; height: 150px; object-fit: cover;">
+                        {% else %}
+                            <div class="rounded-circle bg-secondary d-inline-flex align-items-center justify-content-center" 
+                                 style="width: 150px; height: 150px;">
+                                <span class="text-white h4">{{ user.username|first|upper }}</span>
+                            </div>
+                        {% endif %}
+                    </div>
+                    
+                    <!-- Маълумоти асосӣ -->
+                    <h4 class="font-weight-bold">{{ user.first_name }} {{ user.last_name }}</h4>
+                    <p class="text-muted">@{{ user.username }}</p>
+                    
+                    <!-- Статистика -->
+                    <div class="row mt-4">
+                        <div class="col-6">
+                            <div class="border-right pr-3">
+                                <h5 class="font-weight-bold text-primary">{{ total_projects }}</h5>
+                                <small class="text-muted">Лоиҳаҳо</small>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <h5 class="font-weight-bold text-primary">{{ total_hotels }}</h5>
+                            <small class="text-muted">Меҳмонхонаҳо</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Маълумоти барои тамос -->
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">Маълумоти тамос</h6>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <strong>Email:</strong>
+                        <p class="text-muted">{{ user.email }}</p>
+                    </div>
+                    <div class="mb-3">
+                        <strong>Қошуқ ба система:</strong>
+                        <p class="text-muted">{{ user.date_joined|date:"d M Y" }}</p>
+                    </div>
+                    <div>
+                        <strong>Охирин воридшавӣ:</strong>
+                        <p class="text-muted">{{ user.last_login|date:"d M Y H:i" }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Маълумоти иловагӣ ва фаъолият -->
+        <div class="col-xl-8 col-lg-7">
+            <!-- Биография -->
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">Биография</h6>
+                </div>
+                <div class="card-body">
+                    {% if user.userprofile.bio %}
+                        <p class="text-justify">{{ user.userprofile.bio }}</p>
+                    {% else %}
+                        <p class="text-muted font-italic">Биография ворид нашудааст.</p>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Омори фаъолият -->
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="card border-left-primary shadow h-100 py-2">
+                        <div class="card-body">
+                            <div class="row no-gutters align-items-center">
+                                <div class="col mr-2">
+                                    <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                                        Ҳамагӣ Лоиҳаҳо
+                                    </div>
+                                    <div class="h5 mb-0 font-weight-bold text-gray-800">{{ total_projects }}</div>
+                                </div>
+                                <div class="col-auto">
+                                    <i class="fas fa-building fa-2x text-gray-300"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 mb-4">
+                    <div class="card border-left-success shadow h-100 py-2">
+                        <div class="card-body">
+                            <div class="row no-gutters align-items-center">
+                                <div class="col mr-2">
+                                    <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                                        Ҳамагӣ Меҳмонхонаҳо
+                                    </div>
+                                    <div class="h5 mb-0 font-weight-bold text-gray-800">{{ total_hotels }}</div>
+                                </div>
+                                <div class="col-auto">
+                                    <i class="fas fa-hotel fa-2x text-gray-300"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 mb-4">
+                    <div class="card border-left-info shadow h-100 py-2">
+                        <div class="card-body">
+                            <div class="row no-gutters align-items-center">
+                                <div class="col mr-2">
+                                    <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
+                                        Фурӯши хато
+                                    </div>
+                                    <div class="h5 mb-0 font-weight-bold text-gray-800">{{ total_apartments }}</div>
+                                </div>
+                                <div class="col-auto">
+                                    <i class="fas fa-home fa-2x text-gray-300"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 mb-4">
+                    <div class="card border-left-warning shadow h-100 py-2">
+                        <div class="card-body">
+                            <div class="row no-gutters align-items-center">
+                                <div class="col mr-2">
+                                    <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                                        Ҳуҷраҳо фарёд карданд
+                                    </div>
+                                    <div class="h5 mb-0 font-weight-bold text-gray-800">{{ total_rooms }}</div>
+                                </div>
+                                <div class="col-auto">
+                                    <i class="fas fa-door-open fa-2x text-gray-300"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Фаъолияти охирин -->
+            <div class="card shadow mb-4">
+                <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+                    <h6 class="m-0 font-weight-bold text-primary">Фаъолияти Охирин</h6>
+                </div>
+                <div class="card-body">
+                    {% if recent_activities %}
+                        <div class="list-group list-group-flush">
+                            {% for activity in recent_activities %}
+                            <div class="list-group-item d-flex align-items-center">
+                                <div class="mr-3">
+                                    <i class="fas fa-{{ activity.icon }} text-{{ activity.color }}"></i>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <div class="small text-gray-500">{{ activity.timestamp|date:"d M Y H:i" }}</div>
+                                    {{ activity.message }}
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <p class="text-muted font-italic">Ҳеҷ фаъолият сабт нашудааст.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Скрипт барои тағир додани акси профил
+document.addEventListener('DOMContentLoaded', function() {
+    const profileImage = document.querySelector('.img-profile');
+    if (profileImage) {
+        profileImage.addEventListener('error', function() {
+            this.style.display = 'none';
+            const fallback = this.parentElement.querySelector('.rounded-circle.bg-secondary');
+            if (fallback) {
+                fallback.style.display = 'flex';
+            }
+        });
+    }
+});
+</script>
+{% endblock %}

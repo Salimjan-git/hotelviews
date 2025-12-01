@@ -1,0 +1,35 @@
+{% extends 'adminstartion/base.html' %}
+
+{% block title %}Hotel Notes - 🏰 EliteEstates{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-5">
+        <h1 class="luxury-heading text-white text-glow">Hotel Management Notes</h1>
+        <a href="#" class="luxury-btn">
+            <i class="fas fa-plus me-2"></i>Add Note
+        </a>
+    </div>
+    
+    <div class="luxury-glass p-4">
+        {% for note in notes %}
+        <div class="luxury-glass p-3 mb-3">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+                <h5 class="text-gold mb-0">{{ note.title }}</h5>
+                <span class="text-white-50 small">{{ note.created_at|date:"M d, Y" }}</span>
+            </div>
+            <p class="text-white mb-2">{{ note.content }}</p>
+            <div class="d-flex justify-content-between align-items-center">
+                <span class="text-white-50 small">
+                    <i class="fas fa-hotel me-1"></i>{{ note.hotel.name }}
+                </span>
+                <div>
+                    <a href="#" class="btn btn-sm btn-outline-gold">Edit</a>
+                    <a href="#" class="btn btn-sm btn-outline-danger">Delete</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,85 @@
+{% extends 'adminstartion/base.html' %}
+
+{% block title %}Book Room - 🏰 EliteEstates{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="luxury-glass p-4">
+                <h2 class="text-gold mb-4">Book Your Stay</h2>
+                
+                <div class="luxury-glass p-3 mb-4">
+                    <h5 class="text-white">{{ hotel.name }}</h5>
+                    <p class="text-white-50 mb-2">
+                        <i class="fas fa-map-marker-alt me-2"></i>{{ hotel.location }}
+                    </p>
+                    {% if selected_room_type %}
+                    <p class="text-gold mb-1">{{ selected_room_type.name }} - ${{ selected_room_type.price_per_night }}/night</p>
+                    {% endif %}
+                </div>
+                
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label text-white">Room Type</label>
+                                <select name="room_type" class="form-control" required>
+                                    <option value="">Select Room Type</option>
+                                    {% for room_type in hotel.room_types.all %}
+                                    <option value="{{ room_type.pk }}" {% if selected_room_type and selected_room_type.pk == room_type.pk %}selected{% endif %}>
+                                        {{ room_type.name }} - ${{ room_type.price_per_night }}/night
+                                    </option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label text-white">Guests</label>
+                                <select name="guests" class="form-control" required>
+                                    <option value="1">1 Guest</option>
+                                    <option value="2" selected>2 Guests</option>
+                                    <option value="3">3 Guests</option>
+                                    <option value="4">4 Guests</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label text-white">Check-in Date</label>
+                                <input type="date" name="check_in" class="form-control" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label text-white">Check-out Date</label>
+                                <input type="date" name="check_out" class="form-control" required>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label text-white">Special Requests</label>
+                        <textarea name="special_requests" class="form-control" rows="4" placeholder="Any special requirements..."></textarea>
+                    </div>
+                    
+                    <div class="d-flex gap-3">
+                        <button type="submit" class="luxury-btn">
+                            <i class="fas fa-calendar-check me-2"></i>Confirm Booking
+                        </button>
+                        <a href="{% url 'hotel_detail' hotel.pk %}" class="btn btn-outline-light">
+                            Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

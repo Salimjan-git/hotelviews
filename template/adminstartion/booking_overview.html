@@ -1,0 +1,68 @@
+{% extends 'adminstartion/base.html' %}
+
+{% block title %}All Bookings - 🏰 EliteEstates{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h1 class="luxury-heading text-white text-glow mb-5">All Bookings</h1>
+    
+    <div class="luxury-glass p-4">
+        <div class="table-responsive">
+            <table class="table table-dark table-hover">
+                <thead>
+                    <tr>
+                        <th class="text-gold">ID</th>
+                        <th class="text-gold">Type</th>
+                        <th class="text-gold">Property</th>
+                        <th class="text-gold">Client</th>
+                        <th class="text-gold">Dates</th>
+                        <th class="text-gold">Amount</th>
+                        <th class="text-gold">Status</th>
+                        <th class="text-gold">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for booking in bookings %}
+                    <tr>
+                        <td class="text-white">#{{ booking.id }}</td>
+                        <td class="text-white">
+                            {% if booking.apartment %}Apartment{% else %}Hotel Room{% endif %}
+                        </td>
+                        <td class="text-white">
+                            {% if booking.apartment %}
+                            {{ booking.apartment.project.name }}
+                            {% else %}
+                            {{ booking.room_type.hotel.name }}
+                            {% endif %}
+                        </td>
+                        <td class="text-white">{{ booking.user.get_full_name }}</td>
+                        <td class="text-white">
+                            {% if booking.apartment %}
+                            {{ booking.preferred_date }}
+                            {% else %}
+                            {{ booking.check_in_date }} - {{ booking.check_out_date }}
+                            {% endif %}
+                        </td>
+                        <td class="text-white">
+                            {% if booking.apartment %}
+                            ${{ booking.apartment.price }}
+                            {% else %}
+                            ${{ booking.total_amount }}
+                            {% endif %}
+                        </td>
+                        <td>
+                            <span class="badge {% if booking.status == 'confirmed' %}bg-success{% else %}bg-warning{% endif %}">
+                                {{ booking.status|title }}
+                            </span>
+                        </td>
+                        <td>
+                            <a href="#" class="btn btn-sm btn-outline-gold">View</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

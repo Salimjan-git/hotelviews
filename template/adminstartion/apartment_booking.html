@@ -1,0 +1,54 @@
+{% extends 'adminstartion/base.html' %}
+
+{% block title %}Book Apartment - 🏰 EliteEstates{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="luxury-glass p-4">
+                <h2 class="text-gold mb-4">Book Apartment Viewing</h2>
+                
+                <div class="luxury-glass p-3 mb-4">
+                    <h5 class="text-white">{{ apartment.room_count }} Bedroom Apartment</h5>
+                    <p class="text-gold mb-1">${{ apartment.price }}</p>
+                    <p class="text-white-50">{{ apartment.project.name }}, {{ apartment.project.location }}</p>
+                </div>
+                
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label text-white">Preferred Date</label>
+                                <input type="date" name="preferred_date" class="form-control" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label text-white">Preferred Time</label>
+                                <input type="time" name="preferred_time" class="form-control" required>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label text-white">Additional Notes</label>
+                        <textarea name="notes" class="form-control" rows="4" placeholder="Any special requirements..."></textarea>
+                    </div>
+                    
+                    <div class="d-flex gap-3">
+                        <button type="submit" class="luxury-btn">
+                            <i class="fas fa-calendar-check me-2"></i>Confirm Booking
+                        </button>
+                        <a href="{% url 'apartment_detail' apartment.pk %}" class="btn btn-outline-light">
+                            Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

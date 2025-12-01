@@ -1,0 +1,90 @@
+{% extends 'adminstartion/base.html' %}
+
+
+
+{% block title %}Login - 🏰 Luxury Real Estate Pro{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card luxury-glass">
+        <div class="text-center mb-5">
+            <i class="fas fa-crown fa-3x text-gold mb-3 floating"></i>
+            <h2 class="luxury-heading text-white text-glow">Welcome Back</h2>
+            <p class="text-white-50">Sign in to your EliteEstates account</p>
+        </div>
+        
+        <form method="post">
+            {% csrf_token %}
+            
+            {% if form.errors %}
+            <div class="alert alert-danger mb-4">
+                <i class="fas fa-exclamation-triangle me-2"></i>
+                Please enter a correct username and password. Note that both fields may be case-sensitive.
+            </div>
+            {% endif %}
+            
+            <div class="mb-4">
+                <label class="form-label text-white">Username</label>
+                <input type="text" name="username" class="form-control" placeholder="Enter your username" required>
+            </div>
+            
+            <div class="mb-4">
+                <label class="form-label text-white">Password</label>
+                <input type="password" name="password" class="form-control" placeholder="Enter your password" required>
+            </div>
+            
+            <div class="mb-4 form-check">
+                <input type="checkbox" class="form-check-input" id="rememberMe" name="remember_me">
+                <label class="form-check-label text-white-50" for="rememberMe">
+                    Remember me
+                </label>
+            </div>
+            
+            <button type="submit" class="luxury-btn w-100 mb-4">
+                <i class="fas fa-sign-in-alt me-2"></i>Sign In
+            </button>
+            
+            <div class="text-center">
+                <p class="text-white-50 mb-2">Don't have an account?</p>
+                <a href="{% url 'register' %}" class="text-gold text-decoration-none fw-semibold">
+                    <i class="fas fa-crown me-1"></i>Join EliteEstates
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<style>
+.alert {
+    border-radius: 12px;
+    border: none;
+    background: rgba(220, 53, 69, 0.2);
+    backdrop-filter: blur(10px);
+    color: #ff6b6b;
+    border: 1px solid rgba(220, 53, 69, 0.3);
+}
+
+.form-check-input {
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.form-check-input:checked {
+    background-color: var(--gold);
+    border-color: var(--gold);
+}
+
+.form-check-input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 0.2rem rgba(255, 215, 0, 0.25);
+}
+
+.form-check-label {
+    cursor: pointer;
+}
+
+.fw-semibold {
+    font-weight: 600;
+}
+</style>
+{% endblock %}

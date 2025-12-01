@@ -1,0 +1,55 @@
+{% extends 'adminstartion/base.html' %}
+
+{% block title %}Room Bookings - 🏰 EliteEstates{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h1 class="luxury-heading text-white text-glow mb-5">Room Bookings</h1>
+    
+    <div class="luxury-glass p-4">
+        {% if bookings %}
+        <div class="table-responsive">
+            <table class="table table-dark table-hover">
+                <thead>
+                    <tr>
+                        <th class="text-gold">Hotel</th>
+                        <th class="text-gold">Room Type</th>
+                        <th class="text-gold">Check-in</th>
+                        <th class="text-gold">Check-out</th>
+                        <th class="text-gold">Guests</th>
+                        <th class="text-gold">Status</th>
+                        <th class="text-gold">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for booking in bookings %}
+                    <tr>
+                        <td class="text-white">{{ booking.room_type.hotel.name }}</td>
+                        <td class="text-white">{{ booking.room_type.name }}</td>
+                        <td class="text-white">{{ booking.check_in_date }}</td>
+                        <td class="text-white">{{ booking.check_out_date }}</td>
+                        <td class="text-white">{{ booking.guest_count }}</td>
+                        <td>
+                            <span class="badge {% if booking.status == 'confirmed' %}bg-success{% else %}bg-warning{% endif %}">
+                                {{ booking.status|title }}
+                            </span>
+                        </td>
+                        <td>
+                            <a href="#" class="btn btn-sm btn-outline-gold">View</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="text-center py-5">
+            <i class="fas fa-bed fa-3x text-gold mb-3"></i>
+            <h4 class="text-white">No room bookings yet</h4>
+            <p class="text-white-50">Explore our luxury hotels to make your first booking</p>
+            <a href="{% url 'hotel_list' %}" class="luxury-btn">View Hotels</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

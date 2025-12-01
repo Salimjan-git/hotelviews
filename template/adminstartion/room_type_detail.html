@@ -1,0 +1,98 @@
+{% extends 'adminstartion/base.html' %}
+
+{% block title %}{{ room_type.name }} - {{ room_type.hotel.name }} - 🏰 EliteEstates{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="luxury-glass p-4 mb-4">
+                <h1 class="text-gold mb-3">{{ room_type.name }}</h1>
+                <p class="text-white-50 mb-4">
+                    <i class="fas fa-hotel me-2"></i>{{ room_type.hotel.name }}, {{ room_type.hotel.location }}
+                </p>
+                
+                <div class="row mb-4">
+                    <div class="col-md-3">
+                        <div class="luxury-glass p-3 text-center">
+                            <i class="fas fa-users text-gold fa-2x mb-2"></i>
+                            <h5 class="text-white">{{ room_type.max_guests }}</h5>
+                            <p class="text-white-50 mb-0">Guests</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="luxury-glass p-3 text-center">
+                            <i class="fas fa-bed text-gold fa-2x mb-2"></i>
+                            <h5 class="text-white">{{ room_type.bed_count }}</h5>
+                            <p class="text-white-50 mb-0">Beds</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="luxury-glass p-3 text-center">
+                            <i class="fas fa-ruler-combined text-gold fa-2x mb-2"></i>
+                            <h5 class="text-white">{{ room_type.area }} sq.ft.</h5>
+                            <p class="text-white-50 mb-0">Area</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="luxury-glass p-3 text-center">
+                            <i class="fas fa-door-open text-gold fa-2x mb-2"></i>
+                            <h5 class="text-white">{{ room_type.room_count }}</h5>
+                            <p class="text-white-50 mb-0">Rooms</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <h4 class="text-gold mb-3">Description</h4>
+                <p class="text-white">{{ room_type.description }}</p>
+                
+                <h4 class="text-gold mb-3">Room Features</h4>
+                <div class="row">
+                    {% for feature in room_type.features.all %}
+                    <div class="col-md-6">
+                        <p class="text-white">
+                            <i class="fas fa-check text-gold me-2"></i>{{ feature.name }}
+                        </p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-4">
+            <div class="luxury-glass p-4 sticky-top" style="top: 100px;">
+                <h3 class="text-gold mb-3">${{ room_type.price_per_night }}/night</h3>
+                
+                <div class="mb-4">
+                    <p class="text-white-50 mb-2">
+                        <i class="fas fa-hotel me-2"></i>{{ room_type.hotel.name }}
+                    </p>
+                    <p class="text-white-50 mb-2">
+                        <i class="fas fa-map-marker-alt me-2"></i>{{ room_type.hotel.location }}
+                    </p>
+                    <p class="text-white-50 mb-2">
+                        <i class="fas fa-users me-2"></i>Up to {{ room_type.max_guests }} guests
+                    </p>
+                    <p class="text-white-50 mb-2">
+                        <i class="fas fa-bed me-2"></i>{{ room_type.bed_count }} beds
+                    </p>
+                </div>
+                
+                {% if user.is_authenticated %}
+                <a href="{% url 'room_booking' room_type.hotel.pk %}?room_type={{ room_type.pk }}" class="luxury-btn w-100 mb-3">
+                    <i class="fas fa-calendar-plus me-2"></i>Book Now
+                </a>
+                {% else %}
+                <a href="{% url 'login' %}" class="luxury-btn w-100">
+                    <i class="fas fa-sign-in-alt me-2"></i>Login to Book
+                </a>
+                {% endif %}
+                
+                <div class="text-center mt-3">
+                    <small class="text-white-50">Free cancellation up to 24 hours</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

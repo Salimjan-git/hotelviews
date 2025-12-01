@@ -1,0 +1,80 @@
+{% extends 'adminstartion/base.html' %}
+
+{% block title %}{{ apartment.project.name }} - Apartment {{ apartment.id }} - 🏰 EliteEstates{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="luxury-glass p-4 mb-4">
+                <h1 class="text-gold mb-3">{{ apartment.room_count }} Bedroom Apartment</h1>
+                <p class="text-white-50 mb-4">
+                    <i class="fas fa-building me-2"></i>{{ apartment.project.name }}, {{ apartment.project.location }}
+                </p>
+                
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <div class="luxury-glass p-3 text-center">
+                            <i class="fas fa-ruler-combined text-gold fa-2x mb-2"></i>
+                            <h5 class="text-white">{{ apartment.area }} sq.ft.</h5>
+                            <p class="text-white-50 mb-0">Area</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="luxury-glass p-3 text-center">
+                            <i class="fas fa-bed text-gold fa-2x mb-2"></i>
+                            <h5 class="text-white">{{ apartment.room_count }}</h5>
+                            <p class="text-white-50 mb-0">Bedrooms</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <h4 class="text-gold mb-3">Description</h4>
+                <p class="text-white">{{ apartment.description }}</p>
+                
+                <h4 class="text-gold mb-3">Features</h4>
+                <div class="row">
+                    {% for feature in apartment.features.all %}
+                    <div class="col-md-6">
+                        <p class="text-white">
+                            <i class="fas fa-check text-gold me-2"></i>{{ feature.name }}
+                        </p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-4">
+            <div class="luxury-glass p-4 sticky-top" style="top: 100px;">
+                <h3 class="text-gold mb-3">${{ apartment.price }}</h3>
+                
+                <div class="mb-4">
+                    <p class="text-white-50 mb-2">
+                        <i class="fas fa-building me-2"></i>Project: {{ apartment.project.name }}
+                    </p>
+                    <p class="text-white-50 mb-2">
+                        <i class="fas fa-map-marker-alt me-2"></i>{{ apartment.project.location }}
+                    </p>
+                    <p class="text-white-50 mb-2">
+                        <i class="fas fa-home me-2"></i>Floor: {{ apartment.floor_number }}
+                    </p>
+                </div>
+                
+                {% if user.is_authenticated %}
+                <a href="{% url 'apartment_booking' apartment.pk %}" class="luxury-btn w-100 mb-3">
+                    <i class="fas fa-calendar-plus me-2"></i>Book Viewing
+                </a>
+                <a href="{% url 'apartment_lead_create' apartment.pk %}" class="btn btn-outline-gold w-100">
+                    <i class="fas fa-info-circle me-2"></i>Request Info
+                </a>
+                {% else %}
+                <a href="{% url 'login' %}" class="luxury-btn w-100">
+                    <i class="fas fa-sign-in-alt me-2"></i>Login to Book
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

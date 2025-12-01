@@ -1,0 +1,67 @@
+{% extends 'adminstartion/base.html' %}
+
+{% block title %}Request Information - 🏰 EliteEstates{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="luxury-glass p-4">
+                <h2 class="text-gold mb-4">Request Information</h2>
+                
+                <div class="luxury-glass p-3 mb-4">
+                    <h5 class="text-white">{{ apartment.room_count }} Bedroom Apartment</h5>
+                    <p class="text-gold mb-1">${{ apartment.price }}</p>
+                    <p class="text-white-50">{{ apartment.project.name }}</p>
+                </div>
+                
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label text-white">Full Name</label>
+                                <input type="text" name="full_name" class="form-control" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label text-white">Phone Number</label>
+                                <input type="tel" name="phone" class="form-control" required>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label text-white">Email</label>
+                        <input type="email" name="email" class="form-control" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label text-white">Message</label>
+                        <textarea name="message" class="form-control" rows="5" 
+                                  placeholder="Tell us about your requirements, budget, timeline..."></textarea>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="form-check-label text-white-50">
+                            <input type="checkbox" name="newsletter" class="form-check-input" checked>
+                            Send me updates about new projects and offers
+                        </label>
+                    </div>
+                    
+                    <div class="d-flex gap-3">
+                        <button type="submit" class="luxury-btn">
+                            <i class="fas fa-paper-plane me-2"></i>Submit Request
+                        </button>
+                        <a href="{% url 'apartment_detail' apartment.pk %}" class="btn btn-outline-light">
+                            Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,91 @@
+{% extends 'adminstartion/base.html' %}
+
+{% block title %}🏨 {{ hotel.name }} - EliteEstates{% endblock %}
+
+{% block content %}
+<div class="row fade-in">
+    <div class="col-lg-8">
+        <div class="luxury-glass p-4 mb-4">
+            {% if hotel.image %}
+            <img src="{{ hotel.image.url }}" class="img-fluid rounded-3 mb-4" alt="{{ hotel.name }}">
+            {% endif %}
+            
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <h1 class="luxury-heading display-5 text-white">{{ hotel.name }}</h1>
+                <div class="text-warning">
+                    <i class="fas fa-star"></i>
+                    <span class="text-white fs-4">{{ hotel.rating }}</span>
+                </div>
+            </div>
+            
+            <p class="text-white-50 lead mb-4">
+                <i class="fas fa-map-marker-alt text-gold me-2"></i>
+                {{ hotel.location }}
+            </p>
+            
+            <p class="text-white mb-4">{{ hotel.description }}</p>
+            
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <p class="text-white-50 mb-2">
+                        <i class="fas fa-door-open text-gold me-2"></i>
+                        <strong>Total Rooms:</strong> {{ hotel.total_rooms }}
+                    </p>
+                    <p class="text-white-50 mb-2">
+                        <i class="fas fa-calendar text-gold me-2"></i>
+                        <strong>Created:</strong> {{ hotel.created_at|date:"M d, Y" }}
+                    </p>
+                </div>
+                <div class="col-md-6">
+                    <p class="text-white-50 mb-2">
+                        <i class="fas fa-star text-gold me-2"></i>
+                        <strong>Rating:</strong> {{ hotel.rating }}/5
+                    </p>
+                    <p class="text-white-50 mb-2">
+                        <i class="fas fa-user text-gold me-2"></i>
+                        <strong>Added by:</strong> {{ hotel.created_by.username }}
+                    </p>
+                </div>
+            </div>
+
+            {% if user.is_superuser %}
+            <div class="d-flex gap-2">
+                <a href="{% url 'hotel_update' hotel.pk %}" class="btn luxury-btn">
+                    <i class="fas fa-edit me-2"></i>Edit Hotel
+                </a>
+                <a href="{% url 'hotel_delete' hotel.pk %}" class="btn btn-outline-danger">
+                    <i class="fas fa-trash me-2"></i>Delete Hotel
+                </a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+    
+    <div class="col-lg-4">
+        <div class="luxury-glass p-4">
+            <h4 class="text-gold mb-4">
+                <i class="fas fa-concierge-bell me-2"></i>
+                Hotel Features
+            </h4>
+            
+            <div class="mb-3">
+                <h6 class="text-white mb-3">Room Types</h6>
+                {% for room_type in hotel.room_types.all %}
+                <div class="luxury-glass p-3 mb-2">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-white mb-1">{{ room_type.name }}</h6>
+                            <small class="text-gold">Capacity: {{ room_type.capacity }}</small>
+                        </div>
+                        <div class="text-end">
+                            <div class="text-gold fw-bold">${{ room_type.price_per_night }}</div>
+                            <small class="text-white-50">per night</small>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
